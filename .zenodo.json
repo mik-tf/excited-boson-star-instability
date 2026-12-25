@@ -1,0 +1,33 @@
+{
+  "title": "Oscillatory radial instability of first-excited four-dimensional mini-boson stars for central amplitudes from the Newtonian limit to 35/128",
+  "version": "1.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/mik-tf/excited-boson-star-instability",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "description": "<p>We prove rigorously by computer-assisted interval methods that for every central amplitude eps = sigma_0 in (0, 35/128] = (0, 0.2734375], there exists a smooth, exponentially decaying first-excited (one-node) four-dimensional spherically symmetric mini-boson star that is linearly radially unstable. On this interval the certified equilibria satisfy M(0.24) &lt;= 1.355790 &lt; 1.355932 &lt;= M(0.25) and M(35/128) &lt;= 1.354101 &lt; 1.355932 &lt;= M(0.25) with uniform upper bound M &lt;= 1.356597, and admit an off-axis complex-conjugate Hamiltonian quartet {+/- s_inf, +/- conj(s_inf)} with Re s_inf &gt; 0, Im s_inf &gt; 0, and vanishing first-order Noether particle-number variation delta N = 0. Eliminating the lapse perturbation algebraically in coordinates regular at eps = 0, sealing the exterior by strict-egress weighted Riccati cones and finite-horizon Brouwer degree, and certifying 1,184 exact dyadic parameter leaves in zero-libm directed-rounding C99 interval arithmetic, we obtain uniform two-sided enclosures on the rescaled complex eigenvalue S across [0, 35/128], including the rescaled Newtonian Schrodinger-Newton limit eps = 0.</p>",
+  "creators": [
+    {
+      "name": "Perreault, Michaël",
+      "orcid": "https://orcid.org/0009-0003-0017-7658",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "mini-boson stars",
+    "excited states",
+    "Einstein-Klein-Gordon equations",
+    "Schrodinger-Newton limit",
+    "radial linear instability",
+    "complex eigenvalue quartet",
+    "interval arithmetic",
+    "computer-assisted proof"
+  ],
+  "language": "eng"
+}

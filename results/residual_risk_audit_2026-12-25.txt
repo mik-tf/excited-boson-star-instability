@@ -1,0 +1,112 @@
+RESIDUAL-RISK AUDIT (2026-12-25)
+Paper: Oscillatory radial instability of first-excited four-dimensional mini-boson stars for central amplitudes from the Newtonian limit to 35/128
+
+========================================================================
+UPGRADE (a): OUTWARD-ROUNDING, MXCSR & HEX-PRINTING AUDIT (50-DIGIT)
+========================================================================
+1. C99 certifier printf / rounding-mode audit (code/ebs_cert.c):
+   - Every interval computation executes under SSE2 MXCSR upward rounding
+     (MX_UP = 0x5F80u) with negated-lower-endpoint representation (-lo, hi)
+     and sticky exception check (MX_BAD = 0x000Du).
+   - Before printing certified leaf output (lines 885-889), set_mxcsr(0x1F80u)
+     restores round-to-nearest-even and every certified double (eps, G, SR,
+     SI, bR, bI, m, j, zero_lo, zero_hi, df, dn, fX) is printed with %a
+     (exact IEEE-754 binary64 hexadecimal floating-point format, zero
+     conversion rounding). Lower endpoints use lo(x) = -x.n (exact sign flip).
+   - Exact Fraction verification of all 1,184 lines in results/results_branch_cert.txt:
+     0 gaps across [0, 35/128], exact bit-for-bit contiguity eps_hi[i] == eps_lo[i+1].
+
+2. Published bound outward-rounding audit (60-digit mpmath / exact Fraction):
+   Checked all 107 published numeric bounds across Abstract, Theorem 1.1,
+   Theorem 1.2, Corollary 1.3, Table 1 (all 8 rows x all columns), Proofs,
+   and intro/intro.md. Result: 107/107 strictly outward-rounded (0 inward errors).
+
+   Key exact 35-digit values vs. published bounds:
+   - Global S_R lo (Thm 1.2):      0.062414 <= 0.06241420203042416514627177548391046 (margin 2.02e-7)
+   - Global S_R hi (Thm 1.2):      0.2013939683023652227333855080360081 <= 0.201394  (margin 3.17e-8)
+   - Global S_I lo (Thm 1.2):      0.412170 <= 0.41217021330163799985868422481871676 (margin 2.13e-7)
+   - Global S_I hi (Thm 1.2):      0.72073195147817725736416605286649428 <= 0.720732 (margin 4.85e-8)
+   - Global M hi (Leaf 991):       1.3565967741709881178024943437776528 <= 1.356597  (margin 2.26e-7)
+   - Cor 1.3 G(0):                 [1.711140, 1.712663] encloses [1.71114018224316644101..., 1.71266251558880755468...]
+   - Cor 1.3 S_R(0):               [0.062414, 0.062573] encloses [0.06241420203042416515..., 0.06257228561479860618...]
+   - Cor 1.3 S_I(0):               [0.412170, 0.412566] encloses [0.41217021330163799986..., 0.41256521551658792424...]
+   - M(0.24) hi (Leaf 910):        1.3557898211451384578759528299559595 <= 1.355790  (margin 1.79e-7)
+   - M(0.25) lo (min 991, 992):    1.355932 <= 1.3559323839463865990495605728938244  (margin 3.84e-7)
+     (Leaf 991 M(0.25) lo = 1.35626344409307852956...; Leaf 992 M(0.25) lo = 1.35593238394638659905...)
+   - M(35/128) hi (Leaf 1183):     1.3541008622292089404001435522961841 <= 1.354101  (margin 1.38e-7)
+   - Table 1 (all 8 rows, G, SR, SI, M, w0, x0): all cells strictly outward-rounded (0 errors).
+
+========================================================================
+UPGRADE (b): PAIRED SABOTAGE CONTROLS (S1..S6)
+========================================================================
+Compiled against unmodified code/ebs_cert.c with strict flags:
+  -std=c99 -Wall -Wextra -Werror -fno-fast-math -ffp-contract=off
+  -frounding-math -mno-fma -fno-builtin -O2
+
+Every sabotage test S1..S6 was paired with its exact unsabotaged control
+(unsabotaged control ACCEPTED, mutated input REJECTED at its named gate):
+  [PASS] S1 (Re(S) sign flip at eps=0.1, h=2^-14):
+         unsabotaged ACCEPTED (nodes=1, SR=[0.098291, 0.098343], SI=[0.501802, 0.501927])
+         sabotaged   REJECTED at named gate: "Re S sign"
+  [PASS] S2 (n=2 two-node star vs n=1 star at eps=0.05, h=2^-20):
+         unsabotaged ACCEPTED (nodes=1, SR=[0.078844, 0.078846], SI=[0.454192, 0.454195])
+         sabotaged   REJECTED at named gate: "node count"
+  [PASS] S3 (oscillatory Re(S)=0 mode vs unstable mode at eps=2^-17, h=2^-18):
+         unsabotaged ACCEPTED (nodes=1, SR=[0.062419, 0.062424], SI=[0.412177, 0.412186])
+         sabotaged   REJECTED at named gate: "Re S sign"
+  [PASS] S4 (Im(S) sign flip at eps=0.1, h=2^-14):
+         unsabotaged ACCEPTED (nodes=1, SR=[0.098291, 0.098343], SI=[0.501802, 0.501927])
+         sabotaged   REJECTED at named gate: "mode cone inequality"
+  [PASS] S5 (over-wide leaf h=0.004 vs h=2^-14 at eps=0.1):
+         unsabotaged ACCEPTED (nodes=1, SR=[0.098291, 0.098343], SI=[0.501802, 0.501927])
+         sabotaged   REJECTED at named gate: "mode cone inequality"
+  [PASS] S6 (zero-straddling inv([-1,1]) vs inv([0.5,1]) and inv([-1,-0.5])):
+         unsabotaged ACCEPTED (inv([0.5,1])=[1, 2], inv([-1,-0.5])=[-2, -1])
+         sabotaged   REJECTED at named gate: "division"
+
+PAIRED SABOTAGE SUMMARY: 6/6 paired controls passed.
+
+========================================================================
+UPGRADE (c): ADVERSARIAL BOUNDARY-HYPOTHESIS SCAN (2,412 POINTS)
+========================================================================
+Independent Python/mpmath (35-digit working precision) scan across all
+Theorem and Lemma hypothesis edges:
+
+1. Part C1 (Theorem 1.1, Theorem 1.2, Corollary 1.3 boundary shooting: 20 points):
+   Tested eps in {0, 1e-12, 1e-9, 1e-6, 1e-4, 2^-11, 1/64, 1/16, 7/64,
+   1/8, 3/16, 13/64, 0.24-1e-6, 0.24, 0.24+1e-6, 0.25-1e-6, 0.25,
+   0.25+1e-6, 35/128-1e-6, 35/128} (including all shared leaf endpoints
+   and region transitions). Every point converged to residual <= 3.0e-13,
+   had nodes == 1, and lay strictly inside every covering leaf box (both
+   adjacent leaves at shared endpoints).
+   Mass inequalities verified at 35 digits:
+     M(0.24) = 1.35576104 <= 1.355790 < 1.355932 <= M(0.25) = 1.35626345
+     M(35/128) = 1.35377142 <= 1.354101 < 1.355932 <= M(0.25) = 1.35626345
+   Result: 20/20 passed, 0 counterexamples.
+
+2. Part C2 (Lemma 3.1 background Riccati cone & bootstrap edges: 520 points):
+   Across 13 stratified leaves (IDs 0, 31, 127, 223, 224, 287, 543, 607,
+   608, 910, 991, 992, 1183) x 5 reciprocal radii t in [0, 1/X] x 4
+   exterior bootstrap corners (m + [0, Dm], j + [0, Dj]) x both cone
+   boundary signs d_f = +/-delta_f at worst-case f = -F_X:
+   - Max bootstrap contraction ratio (Dm_req/Dm, Dj_req/Dj): 0.952381 <= 1
+   - Min strict-egress derivative d|d_f|/dx: 4.972260e-05 > 0
+   - nu_f * X > 1 verified on all 13 leaves
+   Result: 520/520 passed, 0 counterexamples.
+
+3. Part C3 (Lemma 3.2 coupled weighted mode cone & corner edges: 1,872 points):
+   Across the same 13 stratified leaves x 3 reciprocal radii t in {0, 1/(2X), 1/X}:
+   - 1,404 corner points at |u_+|/K = |u_-| = W with |d_-| = delta_- W and
+     |d_+| = delta_+ K W swept over 36 phase combinations
+   - 468 non-corner face points (|u_+|/K > |u_-| and |u_-| > |u_+|/K)
+   Evaluated the exact coupled ODE right-hand sides (2.12)/(3.4) and exact
+   Dini derivatives D^+ W, D_+(|d_+|/(K W)), and D_+(|d_-|/W):
+   - Min spectral separation (chi_+ - nu_-^max): 6.202407e-01 > 0
+   - Min corner Dini derivative:                 9.275222e-06 > 0
+   - Min |d_+|/(K W) Dini derivative:            3.177688e-05 > 0
+   - Min |d_-|/W Dini derivative:                9.275222e-06 > 0
+   - D^+ W <= -chi W < 0 on all 1,872 points
+   Result: 1,872/1,872 passed, 0 counterexamples.
+
+ADVERSARIAL BOUNDARY SCAN SUMMARY: 2,412 points tested, 0 counterexamples.
+OVERALL RESIDUAL-RISK AUDIT VERDICT: ALL 3 UPGRADES PASSED (0 ERRORS, 0 COUNTEREXAMPLES).

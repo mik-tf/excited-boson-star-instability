@@ -1,0 +1,46 @@
+ADVERSARIAL BOUNDARY-HYPOTHESIS SCAN (2,412 POINTS)
+Date: 2026-12-25
+Paper: Oscillatory radial instability of first-excited four-dimensional mini-boson stars for central amplitudes from the Newtonian limit to 35/128
+Source record: results/residual_risk_audit_2026-12-25.txt (Upgrade c)
+Status: PASS (2,412 points tested, 0 counterexamples)
+
+Independent Python/mpmath (35-digit working precision) scan across all
+Theorem and Lemma hypothesis edges:
+
+1. Part C1 (Theorem 1.1, Theorem 1.2, Corollary 1.3 boundary shooting: 20 points):
+   Tested eps in {0, 1e-12, 1e-9, 1e-6, 1e-4, 2^-11, 1/64, 1/16, 7/64,
+   1/8, 3/16, 13/64, 0.24-1e-6, 0.24, 0.24+1e-6, 0.25-1e-6, 0.25,
+   0.25+1e-6, 35/128-1e-6, 35/128} (including all shared leaf endpoints
+   and region transitions). Every point converged to residual <= 3.0e-13,
+   had nodes == 1, and lay strictly inside every covering leaf box (both
+   adjacent leaves at shared endpoints).
+   Mass inequalities verified at 35 digits:
+     M(0.24) = 1.35576104 <= 1.355790 < 1.355932 <= M(0.25) = 1.35626345
+     M(35/128) = 1.35377142 <= 1.354101 < 1.355932 <= M(0.25) = 1.35626345
+   Result: 20/20 passed, 0 counterexamples.
+
+2. Part C2 (Lemma 3.1 background Riccati cone & bootstrap edges: 520 points):
+   Across 13 stratified leaves (IDs 0, 31, 127, 223, 224, 287, 543, 607,
+   608, 910, 991, 992, 1183) x 5 reciprocal radii t in [0, 1/X] x 4
+   exterior bootstrap corners (m + [0, Dm], j + [0, Dj]) x both cone
+   boundary signs d_f = +/-delta_f at worst-case f = -F_X:
+   - Max bootstrap contraction ratio (Dm_req/Dm, Dj_req/Dj): 0.952381 <= 1
+   - Min strict-egress derivative d|d_f|/dx: 4.972260e-05 > 0
+   - nu_f * X > 1 verified on all 13 leaves
+   Result: 520/520 passed, 0 counterexamples.
+
+3. Part C3 (Lemma 3.2 coupled weighted mode cone & corner edges: 1,872 points):
+   Across the same 13 stratified leaves x 3 reciprocal radii t in {0, 1/(2X), 1/X}:
+   - 1,404 corner points at |u_+|/K = |u_-| = W with |d_-| = delta_- W and
+     |d_+| = delta_+ K W swept over 36 phase combinations
+   - 468 non-corner face points (|u_+|/K > |u_-| and |u_-| > |u_+|/K)
+   Evaluated the exact coupled ODE right-hand sides (2.12)/(3.4) and exact
+   Dini derivatives D^+ W, D_+(|d_+|/(K W)), and D_+(|d_-|/W):
+   - Min spectral separation (chi_+ - nu_-^max): 6.202407e-01 > 0
+   - Min corner Dini derivative:                 9.275222e-06 > 0
+   - Min |d_+|/(K W) Dini derivative:            3.177688e-05 > 0
+   - Min |d_-|/W Dini derivative:                9.275222e-06 > 0
+   - D^+ W <= -chi W < 0 on all 1,872 points
+   Result: 1,872/1,872 passed, 0 counterexamples.
+
+ADVERSARIAL BOUNDARY SCAN SUMMARY: 2,412 points tested, 0 counterexamples.

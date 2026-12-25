@@ -1,0 +1,21 @@
+Compiler: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Flags: -std=c99 -Wall -Wextra -Werror -fno-fast-math -ffp-contract=off -frounding-math -mno-fma -fno-builtin
+code/ebs_cert_O2: forbidden_fp_mnemonics=0
+code/ebs_cert_O2 ldd (load addresses stripped):
+	linux-vdso.so.1
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6
+	/lib64/ld-linux-x86-64.so.2
+code/ebs_cert_O0: forbidden_fp_mnemonics=0
+code/ebs_cert_O0 ldd (load addresses stripped):
+	linux-vdso.so.1
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6
+	/lib64/ld-linux-x86-64.so.2
+SELFTEST: running 6 negative-control (sabotage) checks
+  [PASS] S1 rejected negative Re(S): Re S sign
+  [PASS] S2 rejected n=2 two-node star: node count
+  [PASS] S3 rejected oscillatory Re(S)=0 mode: Re S sign
+  [PASS] S4 rejected negative Im(S): mode cone inequality
+  [PASS] S5 rejected over-wide leaf h=0.004: mode cone inequality
+  [PASS] S6 rejected zero-straddling interval division: division
+SELFTEST SUMMARY: 6/6 sabotage checks rejected
+STRATIFIED -O0 == -O2 == COMMITTED CERT BYTE-IDENTICAL: 0 diffs across 12 stratified leaves

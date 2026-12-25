@@ -1,0 +1,8 @@
+Replay record for code/ebs_cert.c, 2026-12-25
+Flags: -std=c99 -Wall -Wextra -Werror -fno-fast-math -ffp-contract=off -frounding-math -mno-fma -fno-builtin
+O2: fma 0 hwsqrt 0 x87 0 libm 0
+O0: fma 0 hwsqrt 0 x87 0 libm 0
+Leaves run at both levels: 0 100 223 224 400 607 608 800 950 1020 1100 1183 (12 of 1184, all three mesh regions)
+Those 12 leaves: -O0 == -O2, byte-identical, and equal to the committed lines of results/results_branch_cert.txt
+SHA-256 of the 12 lines in that order: f696bbd73f63ff93d6c31b0c9f0d9b7123c0266e32a81921b1fad1dfa2dd13c4
+The other 1172 leaves were run at -O2 only.

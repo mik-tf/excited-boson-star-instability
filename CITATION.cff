@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Oscillatory radial instability of first-excited four-dimensional mini-boson stars for central amplitudes from the Newtonian limit to 35/128"
+type: article
+authors:
+  - family-names: Perreault
+    given-names: Michaël
+    orcid: "https://orcid.org/0009-0003-0017-7658"
+    affiliation: Independent researcher
+date-released: 2026-12-25
+version: "1.0"
+repository-code: "https://github.com/mik-tf/excited-boson-star-instability"
+license: CC-BY-4.0
+keywords:
+  - mini-boson stars
+  - excited states
+  - Einstein-Klein-Gordon equations
+  - Schrodinger-Newton limit
+  - radial linear instability
+  - complex eigenvalue quartet
+  - interval arithmetic
+  - computer-assisted proof
