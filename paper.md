@@ -2,7 +2,7 @@
 title: "Oscillatory radial instability of first-excited four-dimensional mini-boson stars for central amplitudes from the Newtonian limit to 35/128"
 author: "Michaël Perreault"
 description: "A computer-assisted proof that for every central amplitude eps in (0, 35/128], with the Schrodinger-Newton limit eps = 0 certified in rescaled variables, there exists a one-node four-dimensional spherically symmetric mini-boson star admitting a complex-conjugate quartet of exponentially growing oscillatory radial eigenmodes."
-date: "2026-12-25"
+date: "2026-12-26"
 format: "article"
 toc: false
 mainfont: "Latin Modern Roman"
@@ -32,7 +32,7 @@ Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
 
 **Keywords.** mini-boson stars, excited states, Einstein-Klein-Gordon equations, Schrödinger-Newton limit, radial linear instability, complex eigenvalue quartet, interval arithmetic, computer-assisted proof.
 
-*Version 1.0, 2026-12-25. CC BY 4.0; the accompanying code is MIT-licensed.*
+*Version 1.0.1, 2026-12-26. DOI: [10.5281/zenodo.25643731](https://doi.org/10.5281/zenodo.25643731). CC BY 4.0; the accompanying code is MIT-licensed.*
 
 # Introduction {#sec.intro}
 
@@ -475,7 +475,7 @@ The certified instability is oscillatory and is already present on the numerical
 
 # Code and data {#sec.code .unnumbered}
 
-The code and data are archived at https://github.com/mik-tf/excited-boson-star-instability; the archived DOI is added in version 1.0.1.
+The code and data are archived at https://github.com/mik-tf/excited-boson-star-instability (DOI: 10.5281/zenodo.25643731).
 
 All source code, exact dyadic leaf specifications, certified binary64 interval outputs, verification logs, figure-generation scripts, manuscript sources, and compiled PDFs are archived there with SHA-256 checksums in `results/SHA256SUMS`:
 

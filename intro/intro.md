@@ -2,7 +2,7 @@
 title: "Why first-excited mini-boson stars are linearly unstable up to central amplitude 35/128: an introduction"
 description: "A plain-language companion introduction to Oscillatory radial instability of first-excited four-dimensional mini-boson stars for central amplitudes from the Newtonian limit to 35/128."
 author: "Michaël Perreault"
-date: "2026-12-25"
+date: "2026-12-26"
 format: "article"
 mainfont: "Latin Modern Roman"
 mainfontoptions: "SmallCapsFont=Latin Modern Roman Caps"
@@ -27,7 +27,7 @@ Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
 
 **Keywords.** boson stars; excited states; gravitational instability; Einstein-Klein-Gordon equations; Schrödinger-Newton limit; complex eigenvalues; computer-assisted proof.
 
-*Version 1.0, 2026-12-25. This text is licensed under CC BY 4.0.*
+*Version 1.0.1, 2026-12-26. DOI: [10.5281/zenodo.25643731](https://doi.org/10.5281/zenodo.25643731). This text is licensed under CC BY 4.0.*
 
 # From a single bell to a core with an outer ring {#sec.ring}
 

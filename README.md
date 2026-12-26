@@ -2,7 +2,9 @@
 
 Michaël Perreault (ORCID 0009-0003-0017-7658), Independent researcher
 
-Version 1.0, 2026-12-25.
+Version 1.0.1, 2026-12-26.
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25643731.svg)](https://doi.org/10.5281/zenodo.25643731)
 
 A computer-assisted interval proof that for every central amplitude `eps = sigma_0 in (0, 35/128] = (0, 0.2734375]`, there exists a smooth, exponentially decaying first-excited (one-node) four-dimensional spherically symmetric mini-boson star that is linearly radially unstable via a particle-number-conserving (`delta N = 0`) complex-conjugate eigenvalue quartet, with the rescaled instability also certified at the Newtonian Schrodinger-Newton limit `eps = 0`.
 
